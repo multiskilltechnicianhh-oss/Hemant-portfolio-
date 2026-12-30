@@ -47,7 +47,15 @@ const ownerToggle = document.getElementById("ownerToggle");
 const uploadPanel = document.getElementById("uploadPanel");
 const uploadStatus = document.getElementById("uploadStatus");
 const uploadedWork = document.getElementById("uploadedWork");
-const API = "/api/work-samples";
+const BACKEND_BASE =
+  document.querySelector('meta[name="hh-backend-base"]')
+    ?.content.trim().replace(/\/+$/, "");
+
+if (!BACKEND_BASE) {
+  throw new Error("Render backend URL is missing from index.html");
+}
+
+const API = `${BACKEND_BASE}/api/work-samples`;
 let ownerPassword = sessionStorage.getItem("hemant-owner-password") || "";
 
 ownerToggle.addEventListener("click", async () => {
@@ -60,7 +68,7 @@ ownerToggle.addEventListener("click", async () => {
     const entered = prompt("Owner password");
     if (!entered) return;
     try {
-      const res = await fetch("/api/owner/verify", {method:"POST", headers:{"x-owner-password":encodeURIComponent(entered)}});
+      const res = await fetch(`${BACKEND_BASE}/api/owner/verify`, {method:"POST", headers:{"x-owner-password":encodeURIComponent(entered)}});
       if (!res.ok) throw new Error((await res.json()).error);
     } catch (error) {
       alert(error.message || "Could not reach the server.");
