@@ -51,10 +51,6 @@ const BACKEND_BASE =
   document.querySelector('meta[name="hh-backend-base"]')
     ?.content.trim().replace(/\/+$/, "");
 
-if (!BACKEND_BASE) {
-  throw new Error("Render backend URL is missing from index.html");
-}
-
 const API = `${BACKEND_BASE}/api/work-samples`;
 let ownerPassword = sessionStorage.getItem("hemant-owner-password") || "";
 
