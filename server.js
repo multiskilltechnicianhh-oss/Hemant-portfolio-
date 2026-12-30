@@ -6,7 +6,7 @@ const crypto = require('crypto');
 
 const app = express();
 const allowedOrigins = [
-  "https://YOUR-GITHUB-USERNAME.github.io"
+  "https://multiskilltechnicianhh-oss.github.io/Hemant-portfolio-/"
 ];
 
 app.use((req, res, next) => {
