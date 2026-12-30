@@ -5,6 +5,31 @@ const path = require('path');
 const crypto = require('crypto');
 
 const app = express();
+const allowedOrigins = [
+  "https://YOUR-GITHUB-USERNAME.github.io"
+];
+
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+
+  if (allowedOrigins.includes(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader(
+      "Access-Control-Allow-Methods",
+      "GET, POST, DELETE, OPTIONS"
+    );
+    res.setHeader(
+      "Access-Control-Allow-Headers",
+      "Content-Type, x-owner-password"
+    );
+  }
+
+  if (req.method === "OPTIONS") {
+    return res.sendStatus(204);
+  }
+
+  next();
+});
 const OWNER_PASSWORD = process.env.OWNER_PASSWORD || '';
 // On a host, point DATA_DIR at a persistent disk so uploads survive restarts.
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'Website Info');
