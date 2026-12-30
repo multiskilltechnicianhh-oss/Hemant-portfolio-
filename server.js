@@ -5,8 +5,9 @@ const path = require('path');
 const crypto = require('crypto');
 
 const app = express();
+
 const allowedOrigins = [
-  "https://multiskilltechnicianhh-oss.github.io/Hemant-portfolio-/"
+  "https://multiskilltechnicianhh-oss.github.io"
 ];
 
 app.use((req, res, next) => {
@@ -14,6 +15,7 @@ app.use((req, res, next) => {
 
   if (allowedOrigins.includes(origin)) {
     res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Vary", "Origin");
     res.setHeader(
       "Access-Control-Allow-Methods",
       "GET, POST, DELETE, OPTIONS"
@@ -30,6 +32,7 @@ app.use((req, res, next) => {
 
   next();
 });
+
 const OWNER_PASSWORD = process.env.OWNER_PASSWORD || '';
 // On a host, point DATA_DIR at a persistent disk so uploads survive restarts.
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'Website Info');
